@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>OG Quest — Sign In / Sign Up</title>
+    <meta name="description" content="Join OG Quest — the ultimate game companion. Sign in or create your account to track your progress across all your games.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="../css/Lstyle.css">
+</head>
+<body>
+
+    <!-- Animated background particles -->
+    <div class="bg-particles" aria-hidden="true">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Back to home -->
+    <a href="../index.html" class="back-home" id="backHomeBtn" title="Back to Home">
+        <i class="fas fa-home"></i>
+        <span>HOME</span>
+    </a>
+
+    <div class="page-wrapper">
+        <div class="auth-card" id="authCard">
+
+            <!-- Sliding panels track — moves left/right to switch panels -->
+            <div class="panels-track" id="panelsTrack">
+
+                <!-- ===== PANEL 1: SIGN UP ===== -->
+                <!-- Layout: hero on LEFT, form on RIGHT -->
+                <div class="panel panel--signup">
+
+                    <!-- Left hero -->
+                    <div class="panel__hero">
+                        <div class="panel__logo">
+                            <i class="fas fa-gamepad"></i>
+                            <span>OG QUEST</span>
+                        </div>
+                        <h2 class="panel__title">Join the<br>Battle</h2>
+                        <p class="panel__sub">Already a warrior?</p>
+                        <button class="panel__switch-btn" id="goToSignin" aria-label="Switch to Sign In">
+                            SIGN IN
+                        </button>
+                        <div class="panel__deco" aria-hidden="true">
+                            <div class="deco-ring deco-ring--1"></div>
+                            <div class="deco-ring deco-ring--2"></div>
+                            <div class="deco-ring deco-ring--3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right form -->
+                    <div class="panel__form-wrap">
+                        <h2 class="form__title">Create Account</h2>
+                        <p class="form__sub">Start your quest today</p>
+
+                        <form class="form" id="signupForm" novalidate>
+
+                            <div class="input-group" id="nameGroup">
+                                <label class="input-group__label" for="signup-name">Username</label>
+                                <div class="input-group__field">
+                                    <i class="far fa-user input-group__icon"></i>
+                                    <input type="text" id="signup-name" name="name"
+                                           placeholder="Choose a username"
+                                           autocomplete="username" required>
+                                </div>
+                                <span class="input-group__error" id="nameError"></span>
+                            </div>
+
+                            <div class="input-group" id="emailGroupSignup">
+                                <label class="input-group__label" for="signup-email">Email</label>
+                                <div class="input-group__field">
+                                    <i class="far fa-envelope input-group__icon"></i>
+                                    <input type="email" id="signup-email" name="email"
+                                           placeholder="your@email.com"
+                                           autocomplete="email" required>
+                                </div>
+                                <span class="input-group__error" id="emailSignupError"></span>
+                            </div>
+
+                            <div class="input-group" id="passwordGroupSignup">
+                                <label class="input-group__label" for="signup-password">Password</label>
+                                <div class="input-group__field">
+                                    <i class="fas fa-lock input-group__icon"></i>
+                                    <input type="password" id="signup-password" name="password"
+                                           placeholder="Min. 6 characters"
+                                           autocomplete="new-password" required>
+                                    <button type="button" class="toggle-pw"
+                                            aria-label="Toggle password visibility"
+                                            data-target="signup-password">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <span class="input-group__error" id="passwordSignupError"></span>
+                            </div>
+
+                            <!-- Password strength bar -->
+                            <div class="pw-strength" id="pwStrength" aria-live="polite">
+                                <div class="pw-strength__bar">
+                                    <div class="pw-strength__fill" id="pwStrengthFill"></div>
+                                </div>
+                                <span class="pw-strength__label" id="pwStrengthLabel">Strength</span>
+                            </div>
+
+                            <button type="submit" class="btn-submit" id="signupSubmitBtn">
+                                <span class="btn-submit__text">CREATE ACCOUNT</span>
+                                <i class="fas fa-arrow-right btn-submit__icon"></i>
+                            </button>
+
+                        </form>
+                    </div><!-- /form-wrap -->
+
+                </div><!-- /panel--signup -->
+
+                <!-- ===== PANEL 2: SIGN IN ===== -->
+                <!-- Layout: form on LEFT, hero on RIGHT (flex-direction: row-reverse) -->
+                <div class="panel panel--signin">
+
+                    <!-- Left form (rendered first in DOM but hero is reversed visually) -->
+                    <div class="panel__form-wrap">
+                        <h2 class="form__title">Welcome Back</h2>
+                        <p class="form__sub">Sign in to continue your quest</p>
+
+                        <form class="form" id="signinForm" novalidate>
+
+                            <div class="input-group" id="emailGroupSignin">
+                                <label class="input-group__label" for="signin-email">Email</label>
+                                <div class="input-group__field">
+                                    <i class="far fa-envelope input-group__icon"></i>
+                                    <input type="email" id="signin-email" name="email"
+                                           placeholder="your@email.com"
+                                           autocomplete="email" required>
+                                </div>
+                                <span class="input-group__error" id="emailSigninError"></span>
+                            </div>
+
+                            <div class="input-group" id="passwordGroupSignin">
+                                <label class="input-group__label" for="signin-password">Password</label>
+                                <div class="input-group__field">
+                                    <i class="fas fa-lock input-group__icon"></i>
+                                    <input type="password" id="signin-password" name="password"
+                                           placeholder="Your password"
+                                           autocomplete="current-password" required>
+                                    <button type="button" class="toggle-pw"
+                                            aria-label="Toggle password visibility"
+                                            data-target="signin-password">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <span class="input-group__error" id="passwordSigninError"></span>
+                            </div>
+
+                            <div class="form__extras">
+                                <label class="form__remember">
+                                    <input type="checkbox" id="rememberMe">
+                                    <span class="form__remember-text">Remember me</span>
+                                </label>
+                                <a href="#" class="form__forgot" id="forgotPwLink">Forgot password?</a>
+                            </div>
+
+                            <button type="submit" class="btn-submit" id="signinSubmitBtn">
+                                <span class="btn-submit__text">SIGN IN</span>
+                                <i class="fas fa-arrow-right btn-submit__icon"></i>
+                            </button>
+
+                        </form>
+                    </div><!-- /form-wrap -->
+
+                    <!-- Right hero (flex-direction: row-reverse puts this on the right) -->
+                    <div class="panel__hero">
+                        <div class="panel__logo">
+                            <i class="fas fa-gamepad"></i>
+                            <span>OG QUEST</span>
+                        </div>
+                        <h2 class="panel__title">Hello,<br>Warrior!</h2>
+                        <p class="panel__sub">New to OG Quest?</p>
+                        <button class="panel__switch-btn" id="goToSignup" aria-label="Switch to Sign Up">
+                            SIGN UP
+                        </button>
+                        <div class="panel__deco" aria-hidden="true">
+                            <div class="deco-ring deco-ring--1"></div>
+                            <div class="deco-ring deco-ring--2"></div>
+                            <div class="deco-ring deco-ring--3"></div>
+                        </div>
+                    </div>
+
+                </div><!-- /panel--signin -->
+
+            </div><!-- /panels-track -->
+
+        </div><!-- /auth-card -->
+    </div><!-- /page-wrapper -->
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast" role="alert" aria-live="assertive">
+        <i class="toast__icon fas fa-check-circle"></i>
+        <span class="toast__msg" id="toastMsg"></span>
+    </div>
+
+    <script src="../javascript/Lscript.js"></script>
+</body>
+</html>
